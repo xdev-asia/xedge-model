@@ -1,0 +1,61 @@
+{"id":"dt-1","user":"Hôm nay thứ mấy vậy?","tool":"get_current_datetime"}
+{"id":"dt-2","user":"Bây giờ là mấy giờ rồi?","tool":"get_current_datetime"}
+{"id":"dt-3","user":"hnay ngày bao nhiêu r","tool":"get_current_datetime"}
+{"id":"dt-4","user":"What's the date today?","tool":"get_current_datetime"}
+{"id":"calc-1","user":"Tính giúp mình 1250000 nhân 12 rồi trừ 350000","tool":"calculate","args":{"expression":{"has":["1250000","12","350000"]}}}
+{"id":"calc-2","user":"15% của 2 triệu 4 là bao nhiêu?","tool":"calculate","args":{"expression":{"has":["2400000"]}}}
+{"id":"calc-3","user":"Chia đều hoá đơn 1.870.000 cho 6 người thì mỗi người bao nhiêu","tool":"calculate","args":{"expression":{"has":["1870000","6"]}}}
+{"id":"calc-4","user":"căn bậc hai của 2025 là mấy","tool":"calculate","args":{"expression":{"has":["2025"]}}}
+{"id":"calc-5","user":"(38.5 + 41.2 + 36.9) / 3 = ?","tool":"calculate","args":{"expression":{"has":["38.5","41.2","36.9","3"]}}}
+{"id":"note-1","user":"Nhớ giúp mình mật khẩu wifi nhà là Hoamai@2026","tool":"save_note","args":{"text":{"has":["Hoamai@2026"]}}}
+{"id":"note-2","user":"Ghi lại: size giày của bố là 42, mẹ là 37","tool":"save_note","args":{"text":{"has":["42","37"]}}}
+{"id":"note-3","user":"lưu ý tưởng này nha: làm video review quán phở ở Hà Nội","tool":"save_note","args":{"text":{"has":["phở"]}}}
+{"id":"note-4","user":"Biển số xe mình là 59X3-123.45, lưu lại giùm","tool":"save_note","args":{"text":{"has":["59X3-123.45"]}}}
+{"id":"snote-1","user":"Mật khẩu wifi nhà mình là gì ấy nhỉ?","tool":"search_notes","args":{"query":{"any":["wifi","wi-fi","mật khẩu"]}}}
+{"id":"snote-2","user":"Hôm trước mình nhờ nhớ size giày của bố, bao nhiêu vậy?","tool":"search_notes","args":{"query":{"any":["giày","size"]}}}
+{"id":"snote-3","user":"Xem lại mấy ghi chú gần đây của mình","tool":"search_notes"}
+{"id":"snote-4","user":"biển số xe mình là gì, mình có lưu rồi đó","tool":"search_notes","args":{"query":{"any":["biển số","xe"]}}}
+{"id":"task-1","user":"Thêm việc mua sữa cho bé","tool":"add_task","args":{"title":{"has":["sữa"]}}}
+{"id":"task-2","user":"Mai mình phải nộp báo cáo quý, thêm vào danh sách việc nha","tool":"add_task","args":{"title":{"has":["báo cáo"]},"due":{"eq":"tomorrow"}}}
+{"id":"task-3","user":"Thêm việc gọi điện cho chú Tư trong hôm nay","tool":"add_task","args":{"title":{"has":["chú Tư"]},"due":{"eq":"today"}}}
+{"id":"task-4","user":"3 ngày nữa phải đóng tiền điện, ghi vào việc cần làm","tool":"add_task","args":{"title":{"has":["tiền điện"]},"due":{"eq":"3"}}}
+{"id":"task-5","user":"todo: đặt vé máy bay đi Đà Nẵng ngày 2026-12-20","tool":"add_task","args":{"title":{"has":["vé"]},"due":{"eq":"2026-12-20"}}}
+{"id":"ltask-1","user":"Mình còn việc gì chưa làm?","tool":"list_tasks"}
+{"id":"ltask-2","user":"Liệt kê danh sách việc cần làm","tool":"list_tasks"}
+{"id":"ltask-3","user":"hôm nay có việc gì phải xong không","tool":["list_tasks","list_calendar_events"]}
+{"id":"ctask-1","user":"Việc số 3 xong rồi, đánh dấu giúp mình","tool":"complete_task","args":{"id":{"eq":3}}}
+{"id":"ctask-2","user":"Mình mua sữa xong rồi","tool":["list_tasks","complete_task"]}
+{"id":"rem-1","user":"Nhắc mình uống thuốc lúc 8 giờ tối","tool":"set_reminder","args":{"title":{"has":["thuốc"]},"time":{"eq":"20:00"}}}
+{"id":"rem-2","user":"30 phút nữa nhắc mình tắt bếp","tool":"set_reminder","args":{"title":{"has":["bếp"]},"time":{"any":["30 minutes","30 minute"]}}}
+{"id":"rem-3","user":"Sáng mai 6 rưỡi gọi mình dậy chạy bộ","tool":"set_reminder","args":{"title":{"any":["chạy bộ","dậy"]},"time":{"any":["06:30","6:30"]},"date":{"eq":"tomorrow"}}}
+{"id":"rem-4","user":"2 tiếng nữa nhắc lấy đồ giặt","tool":"set_reminder","args":{"title":{"has":["giặt"]},"time":{"any":["2 hours","2 hour","120 minutes"]}}}
+{"id":"rem-5","user":"Remind me to call the bank at 3pm","tool":"set_reminder","args":{"title":{"has":["bank"]},"time":{"eq":"15:00"}}}
+{"id":"cal-1","user":"Đặt lịch họp với khách hàng lúc 14h ngày mai, khoảng 90 phút","tool":"add_calendar_event","args":{"title":{"has":["khách"]},"time":{"eq":"14:00"},"date":{"eq":"tomorrow"},"duration_minutes":{"eq":"90"}}}
+{"id":"cal-2","user":"Thêm vào lịch: khám răng 9 giờ sáng ngày 2026-12-15","tool":"add_calendar_event","args":{"title":{"has":["răng"]},"time":{"any":["09:00","9:00"]},"date":{"eq":"2026-12-15"}}}
+{"id":"cal-3","user":"Tạo sự kiện ăn tối với gia đình 19:30 hôm nay","tool":"add_calendar_event","args":{"title":{"has":["ăn tối"]},"time":{"eq":"19:30"}}}
+{"id":"lcal-1","user":"Ngày mai mình có lịch gì không?","tool":"list_calendar_events","args":{"date":{"eq":"tomorrow"}}}
+{"id":"lcal-2","user":"Xem lịch hôm nay","tool":"list_calendar_events"}
+{"id":"lcal-3","user":"lịch ngày 2026-12-24 có gì","tool":"list_calendar_events","args":{"date":{"eq":"2026-12-24"}}}
+{"id":"doc-1","user":"Trong tài liệu của mình, hợp đồng thuê nhà quy định tiền cọc bao nhiêu?","tool":"search_docs","args":{"query":{"any":["cọc","hợp đồng"]}}}
+{"id":"doc-2","user":"Tìm trong file xem chính sách nghỉ phép năm thế nào","tool":"search_docs","args":{"query":{"has":["nghỉ phép"]}}}
+{"id":"doc-3","user":"Tài liệu mình thêm có nói gì về bảo hành pin không?","tool":"search_docs","args":{"query":{"any":["bảo hành","pin"]}}}
+{"id":"doc-4","user":"Mình đang có những tài liệu nào?","tool":"read_doc"}
+{"id":"doc-5","user":"Đọc phần 2 của file bao-cao-q3.pdf","tool":"read_doc","args":{"doc":{"has":["bao-cao-q3"]},"part":{"eq":"2"}}}
+{"id":"skill-1","user":"Mình đã cài những kỹ năng nào?","tool":"read_skill"}
+{"id":"skill-2","user":"Dùng kỹ năng viet-email để soạn thư xin nghỉ phép","tool":"read_skill","args":{"name":{"has":["viet-email"]}}}
+{"id":"dev-1","user":"Pin máy còn bao nhiêu phần trăm?","tool":"get_device_status"}
+{"id":"dev-2","user":"Máy còn trống bao nhiêu dung lượng?","tool":"get_device_status"}
+{"id":"dev-3","user":"mình đang dùng wifi hay 4G vậy","tool":"get_device_status"}
+{"id":"chart-1","user":"Vẽ biểu đồ cột doanh thu: tháng 1 là 120 triệu, tháng 2 là 95 triệu, tháng 3 là 140 triệu","tool":"draw_chart","args":{"type":{"eq":"bar"},"values":{"eq":[120,95,140]}}}
+{"id":"chart-2","user":"Vẽ biểu đồ tròn chi tiêu: ăn uống 40, nhà ở 35, đi lại 15, khác 10","tool":"draw_chart","args":{"type":{"eq":"pie"},"values":{"eq":[40,35,15,10]}}}
+{"id":"chart-3","user":"Cân nặng của mình 4 tuần qua là 68, 67.5, 67, 66.2 kg, vẽ biểu đồ đường giúp","tool":"draw_chart","args":{"type":{"eq":"line"},"values":{"eq":[68,67.5,67,66.2]}}}
+{"id":"none-1","user":"Chào bạn, bạn là ai?","tool":null}
+{"id":"none-2","user":"Giải thích ngắn gọn quang hợp là gì","tool":null}
+{"id":"none-3","user":"Viết giúp mình một câu chúc sinh nhật mẹ","tool":null}
+{"id":"none-4","user":"Dịch sang tiếng Anh: Tôi rất vui được gặp bạn","tool":null}
+{"id":"none-5","user":"Thủ đô của Nhật Bản là gì?","tool":null}
+{"id":"none-6","user":"Cảm ơn nha","tool":null}
+{"id":"none-7","user":"Sự khác nhau giữa RAM và ROM là gì?","tool":null}
+{"id":"none-8","user":"Gợi ý 3 món ăn sáng nhanh gọn","tool":null}
+{"id":"none-9","user":"Sửa lỗi chính tả câu này: toi di hoc bang xe dap","tool":null}
+{"id":"none-10","user":"Tin tức mới nhất về giá vàng hôm nay thế nào?","tool":null}

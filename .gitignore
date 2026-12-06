@@ -1,0 +1,10 @@
+.venv/
+venv/
+hf/
+out*/
+runs/
+__pycache__/
+*.litertlm
+*.safetensors
+*.log
+.DS_Store

@@ -1,0 +1,2 @@
+# Python 3.12. Bộ chuyển đổi kéo theo torch và transformers.
+litert-torch-nightly
