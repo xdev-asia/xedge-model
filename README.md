@@ -1,48 +1,64 @@
 # xedge-model
 
-Công cụ để fine-tune, chuyển đổi và đo model ngôn ngữ chạy trên điện thoại cho ứng dụng xEdge (LiteRT-LM, định dạng `.litertlm`).
+Tools to fine-tune, convert and evaluate on-device language models for the xEdge app (LiteRT-LM, `.litertlm` format).
 
-Trạng thái: đang thử nghiệm. Chưa có model fine-tune nào được phát hành.
+Status: experimental. No fine-tuned model has been released yet.
 
-## Có gì
+## Contents
 
-| Thư mục | Nội dung |
+| Path | What it holds |
 |---|---|
-| `eval/` | Bộ đo tỉ lệ gọi tool đúng: 15 tool của xEdge (`tools.json`), 61 câu kiểm tra (`eval_vi.jsonl`), script chấm (`eval_tools.py`) |
-| `scripts/convert.sh` | Chuyển model Hugging Face sang `.litertlm` với trọng số 4-bit |
+| `eval/` | Tool-calling benchmark: xEdge's 15 tools (`tools.json`), 61 test prompts (`eval_vi.jsonl`), the scorer (`eval_tools.py`) and results (`results/`) |
+| `scripts/convert.sh` | Converts a Hugging Face model to `.litertlm` with 4-bit weights |
 
-## Cài đặt
+The test prompts, the system prompt and the tool descriptions are in Vietnamese on purpose: they are what the app sends to the model.
 
-Cần Python 3.12.
+## Setup
+
+Requires Python 3.12.
 
 ```
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-## Dùng
+## Usage
 
-Đo model gốc, rồi đo model đã fine-tune, và so hai kết quả:
+Score the stock model, then the fine-tuned one, and compare:
 
 ```
-.venv/bin/python eval/eval_tools.py --model google/gemma-4-E2B-it --out runs/baseline.json
+.venv/bin/python eval/eval_tools.py --model google/gemma-4-E2B-it --out eval/results/baseline-gemma-4-e2b.json
 ```
 
-Chuyển sang `.litertlm`:
+Convert to `.litertlm`:
 
 ```
 PATH=.venv/bin:$PATH scripts/convert.sh google/gemma-4-E2B-it out/gemma-4-e2b
 ```
 
-## Số đo chuyển đổi
+## Baseline: stock Gemma 4 E2B
 
-Model gốc, chưa fine-tune, trên MacBook M3 Max 36 GB (2026-12-06):
+Unquantized weights, thinking off, greedy decoding, one run (2026-12-06). A case passes when the first tool call names the right tool with the right arguments, or when no tool is called for a prompt that needs none.
 
-| Model | File `.litertlm` | Thời gian | Bộ nhớ đỉnh |
+| Score | Result |
+|---|---|
+| Right tool | 42 / 61 (69%) |
+| Right tool and arguments | 41 / 61 (67%) |
+
+Weakest tools: `save_note` 0/4, `set_reminder` 1/5, `search_docs` 1/3. The common failures are claiming an action was done without calling the tool, asking for details the user already gave, and calling a tool that does not exist.
+
+With 61 cases and a single run, differences of a few points are noise.
+
+## Conversion measurements
+
+Stock models, MacBook M3 Max with 36 GB RAM (2026-12-06):
+
+| Model | `.litertlm` size | Time | Peak memory |
 |---|---|---|---|
-| Qwen3-0.6B | 344 MB | 4 phút | 26 GB |
-| Gemma 4 E2B | 3,12 GB | 20 phút | 49 GB (có dùng swap) |
+| Qwen3-0.6B | 344 MB | 4 min | 26 GB |
+| Gemma 4 E2B | 3.12 GB | 20 min | 49 GB (swapping) |
+| Gemma 4 E4B | failed | killed after 29 min | 88 GB |
 
-## Giấy phép
+## License
 
-Apache-2.0, xem file `LICENSE`.
+Apache-2.0, see `LICENSE`.

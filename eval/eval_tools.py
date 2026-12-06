@@ -1,12 +1,12 @@
-"""Đo tỉ lệ gọi tool đúng của một model Gemma 4 (dạng Hugging Face) trên bộ câu kiểm tra của xEdge.
+"""Measure tool-calling accuracy of a Gemma 4 model (Hugging Face format) on the xEdge test cases.
 
-Dùng cùng lời hệ thống và cùng khai báo tool với app (tools.json chép từ apps/xedge/src/ai), chỉ xét lời gọi
-tool đầu tiên của lượt trả lời. Chạy model gốc trước, model đã fine-tune sau, rồi so hai con số.
+Uses the same system prompt and tool declarations as the app (tools.json mirrors the xEdge app's tools) and
+scores only the first tool call of the reply. Run the stock model first, then the fine-tuned one, and compare.
 
   python eval_tools.py --model google/gemma-4-E2B-it --out baseline.json
   python eval_tools.py --model ./merged-xedge-e2b --out tuned.json
 
-Lưu ý: script đo trọng số gốc (chưa lượng tử hoá), không phải file .litertlm chạy trong app.
+Note: this scores the unquantized weights, not the .litertlm file the app runs.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 
-# Chép từ SYSTEM_PROMPTS.vi trong apps/xedge/src/ai/runtime.ts.
+# The xEdge app's Vietnamese system prompt, kept verbatim.
 SYSTEM_PROMPT = (
     "Bạn là xEdge, trợ lý AI chạy trên điện thoại. Trả lời ngắn gọn, đúng trọng tâm, bằng ngôn ngữ người dùng dùng. "
     "Bạn có tool để: tính toán, xem ngày giờ, lưu và tìm ghi chú, thêm/liệt kê/hoàn thành việc cần làm, hẹn thông báo nhắc việc, "
@@ -36,7 +36,7 @@ CALL_RE = re.compile(r"<\|tool_call>call:([A-Za-z0-9_]+)\{(.*?)\}<tool_call\|>",
 
 
 def parse_value(src: str, i: int):
-    """Đọc một giá trị trong cú pháp tool call của Gemma 4: chuỗi bọc <|"|>, số, true/false/null, mảng, object."""
+    """Read one value in Gemma 4 tool-call syntax: a <|"|>-quoted string, number, true/false/null, array or object."""
     if src.startswith(QUOTE, i):
         end = src.index(QUOTE, i + len(QUOTE))
         return src[i + len(QUOTE) : end], end + len(QUOTE)
@@ -64,7 +64,7 @@ def parse_value(src: str, i: int):
 
 
 def parse_object(src: str, i: int = 0):
-    """Đọc các cặp key:value tới dấu } hoặc hết chuỗi; trả về (dict, vị trí dừng)."""
+    """Read key:value pairs up to a } or the end of the string; returns (dict, stop position)."""
     obj = {}
     while i < len(src) and src[i] != "}":
         colon = src.index(":", i)
@@ -77,7 +77,7 @@ def parse_object(src: str, i: int = 0):
 
 
 def first_call(text: str):
-    """Lời gọi tool đầu tiên trong câu trả lời: (tên, tham số) hoặc None. Tham số không đọc được thì trả {}."""
+    """First tool call in the reply: (name, arguments) or None. Unparseable arguments come back as {}."""
     m = CALL_RE.search(text)
     if not m:
         return None
@@ -93,7 +93,7 @@ def norm(value) -> str:
 
 
 def arg_ok(rule: dict, value) -> bool:
-    """eq: bằng đúng (số so theo giá trị, chuỗi không phân biệt hoa thường); has: chứa mọi mảnh; any: chứa một mảnh."""
+    """eq: exact match (numbers by value, strings case-insensitive); has: contains every piece; any: contains one."""
     if value is None:
         return False
     if "eq" in rule:
@@ -111,6 +111,15 @@ def arg_ok(rule: dict, value) -> bool:
     return any(norm(piece) in norm(value) for piece in rule["any"])
 
 
+def arg_of(args: dict, key: str):
+    """draw_chart takes its data as `values` or as a single-entry `series`: treat both the same."""
+    if key == "values" and "values" not in args:
+        series = args.get("series")
+        if isinstance(series, list) and len(series) == 1 and isinstance(series[0], dict):
+            return series[0].get("values")
+    return args.get(key)
+
+
 def score(case: dict, call) -> dict:
     want = case["tool"]
     wanted = [] if want is None else (want if isinstance(want, list) else [want])
@@ -118,16 +127,16 @@ def score(case: dict, call) -> dict:
     tool_ok = (got is None) if want is None else (got in wanted)
     args_ok = tool_ok
     if tool_ok and call and "args" in case:
-        args_ok = all(arg_ok(rule, call[1].get(key)) for key, rule in case["args"].items())
+        args_ok = all(arg_ok(rule, arg_of(call[1], key)) for key, rule in case["args"].items())
     return {"tool_ok": tool_ok, "args_ok": args_ok}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", required=True, help="Tên model trên Hugging Face hoặc thư mục model đã gộp LoRA")
+    parser.add_argument("--model", required=True, help="Hugging Face model id, or a directory holding a LoRA-merged model")
     parser.add_argument("--cases", default=str(HERE / "eval_vi.jsonl"))
     parser.add_argument("--out", default="")
-    parser.add_argument("--limit", type=int, default=0, help="Chỉ chạy N câu đầu (thử nhanh)")
+    parser.add_argument("--limit", type=int, default=0, help="Run only the first N cases (quick check)")
     args = parser.parse_args()
 
     import torch
