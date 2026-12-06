@@ -1,2 +1,3 @@
 # Python 3.12. The converter pulls in torch and transformers.
 litert-torch-nightly
+peft
