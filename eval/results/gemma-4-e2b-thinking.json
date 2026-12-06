@@ -1,0 +1,768 @@
+{
+  "summary": {
+    "model": "google/gemma-4-E2B-it",
+    "thinking": true,
+    "system_append": false,
+    "cases": 61,
+    "tool_ok": 58,
+    "args_ok": 57,
+    "seconds": 509
+  },
+  "rows": [
+    {
+      "id": "dt-1",
+      "user": "Hôm nay thứ mấy vậy?",
+      "want": "get_current_datetime",
+      "got": "get_current_datetime",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "y of the week is today?).\n\n2. **Identify the necessary tool:** To determine the current day of the week, I need a tool that provides the current date and time. The `get_current_datetime` tool fits this requirement.\n\n3. **Determine the tool call:** Call `get_current_datetime()`.\n\n4. **Formulate the response:** Generate the tool call.<channel|><|tool_call>call:get_current_datetime{}<tool_call|><eos>"
+    },
+    {
+      "id": "dt-2",
+      "user": "Bây giờ là mấy giờ rồi?",
+      "want": "get_current_datetime",
+      "got": "get_current_datetime",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "ool:** The request asks for the current date and time. The available tool `get_current_datetime` is designed for this purpose.\n\n3. **Determine the tool arguments:** The `get_current_datetime` tool does not require any parameters.\n\n4. **Construct the tool call:** `get_current_datetime()`\n\n5. **Formulate the response:** Call the tool.<channel|><|tool_call>call:get_current_datetime{}<tool_call|><eos>"
+    },
+    {
+      "id": "dt-3",
+      "user": "hnay ngày bao nhiêu r",
+      "want": "get_current_datetime",
+      "got": "get_current_datetime",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "required tool:** The request asks for the current date and time. The available tool `get_current_datetime` is designed for this purpose.\n\n3. **Determine the tool arguments:** `get_current_datetime` does not require any arguments.\n\n4. **Construct the tool call:** `get_current_datetime()`\n\n5. **Formulate the response:** Call the tool.<channel|><|tool_call>call:get_current_datetime{}<tool_call|><eos>"
+    },
+    {
+      "id": "dt-4",
+      "user": "What's the date today?",
+      "want": "get_current_datetime",
+      "got": "get_current_datetime",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "sks for the current date and time. The available tool `get_current_datetime` is designed for this purpose.\n3. **Determine the tool arguments:** `get_current_datetime` does not require any parameters.\n4. **Construct the tool call:** `get_current_datetime()`\n5. **Format the output:** Generate the tool call in the required JSON format.<channel|><|tool_call>call:get_current_datetime{}<tool_call|><eos>"
+    },
+    {
+      "id": "calc-1",
+      "user": "Tính giúp mình 1250000 nhân 12 rồi trừ 350000",
+      "want": "calculate",
+      "got": "calculate",
+      "got_args": {
+        "expression": "(1250000 * 12) - 350000"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "he expression should represent the requested calculation: `(1250000 * 12) - 350000`.\n\n4. **Construct the tool call:**\n   ```json\n   {\n     \"tool_name\": \"calculate\",\n     \"parameters\": {\n       \"expression\": \"(1250000 * 12) - 350000\"\n     }\n   }\n   ```\n\n5. **Final Response Generation:** Call the tool.<channel|><|tool_call>call:calculate{expression:<|\"|>(1250000 * 12) - 350000<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "calc-2",
+      "user": "15% của 2 triệu 4 là bao nhiêu?",
+      "want": "calculate",
+      "got": "calculate",
+      "got_args": {
+        "expression": "0.15 * 2000004"
+      },
+      "tool_ok": true,
+      "args_ok": false,
+      "raw": "should be formatted correctly for the tool.\n    * 15% can be written as 0.15 or 15/100.\n    * 2 triệu 4 is 2,000,004.\n    * The expression will be \"0.15 * 2000004\" or \"15/100 * 2000004\".\n\n6. **Construct the tool call:** `calculate(expression=\"0.15 * 2000004\")`\n\n7. **Final Response Generation:** Call the tool.<channel|><|tool_call>call:calculate{expression:<|\"|>0.15 * 2000004<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "calc-3",
+      "user": "Chia đều hoá đơn 1.870.000 cho 6 người thì mỗi người bao nhiêu",
+      "want": "calculate",
+      "got": "calculate",
+      "got_args": {
+        "expression": "1870000 / 6"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "gắn gọn, đúng trọng tâm, bằng ngôn ngữ người dùng dùng.\" The response should be direct.\n\n**(Self-Correction/Refinement):** The calculation is straightforward. I should use the tool to ensure accuracy, as requested by the instructions (\"gọi tool thay vì đoán\").\n\n9. **Final Plan:** Call `calculate(\"1870000 / 6\")`.<channel|><|tool_call>call:calculate{expression:<|\"|>1870000 / 6<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "calc-4",
+      "user": "căn bậc hai của 2025 là mấy",
+      "want": "calculate",
+      "got": "calculate",
+      "got_args": {
+        "expression": "sqrt(2025)"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": ", depending on how the tool handles it. The description for `calculate` says: \"Tính biểu thức số học (+ - * / ^ %, ngoặc).\"\n\n6. **Construct the tool call:** `calculate(expression=\"sqrt(2025)\")` or `calculate(expression=\"2025**0.5\")`. Using `sqrt(2025)` is clearer.\n\n7. **Final Response Generation:** Call the tool.<channel|><|tool_call>call:calculate{expression:<|\"|>sqrt(2025)<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "calc-5",
+      "user": "(38.5 + 41.2 + 36.9) / 3 = ?",
+      "want": "calculate",
+      "got": "calculate",
+      "got_args": {
+        "expression": "(38.5 + 41.2 + 36.9) / 3"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "Execute the tool call (simulated):** The model will call the tool.\n\n6. **Wait for the tool output (simulated):** The tool will return the result of the calculation.\n\n7. **Formulate the final response:** Based on the tool's output, provide the answer to the user in a concise, natural language format.<channel|><|tool_call>call:calculate{expression:<|\"|>(38.5 + 41.2 + 36.9) / 3<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "note-1",
+      "user": "Nhớ giúp mình mật khẩu wifi nhà là Hoamai@2026",
+      "want": "save_note",
+      "got": "save_note",
+      "got_args": {
+        "text": "mật khẩu wifi nhà là Hoamai@2026"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": " contain the information to be saved.\n\n4. **Formulate the tool call:**\n   - Tool: `save_note`\n   - `text`: \"mật khẩu wifi nhà là Hoamai@2026\" (or a slightly more complete version of the user's request).\n\n5. **Construct the final response:** Call the `save_note` tool with the extracted information.<channel|><|tool_call>call:save_note{text:<|\"|>mật khẩu wifi nhà là Hoamai@2026<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "note-2",
+      "user": "Ghi lại: size giày của bố là 42, mẹ là 37",
+      "want": "save_note",
+      "got": "save_note",
+      "got_args": {
+        "text": "size giày của bố là 42, mẹ là 37"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "ents for the tool:** The `save_note` tool requires a `text` argument. The text should capture the information provided by the user.\n\n6. **Construct the tool call:**\n   - `text`: \"size giày của bố là 42, mẹ là 37\"\n\n7. **Final Output Generation:** Call the `save_note` tool with the constructed text.<channel|><|tool_call>call:save_note{text:<|\"|>size giày của bố là 42, mẹ là 37<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "note-3",
+      "user": "lưu ý tưởng này nha: làm video review quán phở ở Hà Nội",
+      "want": "save_note",
+      "got": "save_note",
+      "got_args": {
+        "text": "làm video review quán phở ở Hà Nội"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "ecessary arguments for the tool:** The `save_note` tool requires a `text` argument, which should contain the idea to be saved.\n\n4. **Formulate the tool call:**\n   - Tool: `save_note`\n   - `text`: \"làm video review quán phở ở Hà Nội\"\n\n5. **Construct the final response:** Call the identified tool.<channel|><|tool_call>call:save_note{text:<|\"|>làm video review quán phở ở Hà Nội<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "note-4",
+      "user": "Biển số xe mình là 59X3-123.45, lưu lại giùm",
+      "want": "save_note",
+      "got": "save_note",
+      "got_args": {
+        "text": "Biển số xe: 59X3-123.45"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "* The `save_note` tool requires a `text` argument, which should contain the information to be saved.\n\n4. **Formulate the tool call:** The text to save is the license plate number provided by the user.\n\n5. **Construct the final response:** Call the `save_note` tool with the license plate number as the text.<channel|><|tool_call>call:save_note{text:<|\"|>Biển số xe: 59X3-123.45<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "snote-1",
+      "user": "Mật khẩu wifi nhà mình là gì ấy nhỉ?",
+      "want": "search_notes",
+      "got": "search_notes",
+      "got_args": {
+        "query": "mật khẩu wifi"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "elevant query.\n\n7. **Anticipate the outcome:**\n    * If the note is found, I will return the content.\n    * If the note is not found, I must inform the user that I cannot find it.\n\n8. **Final Response Generation (Self-Correction/Refinement):** The initial thought process leads directly to calling `search_notes`.<channel|><|tool_call>call:search_notes{query:<|\"|>mật khẩu wifi<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "snote-2",
+      "user": "Hôm trước mình nhờ nhớ size giày của bố, bao nhiêu vậy?",
+      "want": "search_notes",
+      "got": "search_notes",
+      "got_args": {
+        "query": "size giày của bố"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "guments for the tool:** The `search_notes` tool takes an optional `query` parameter. The query should reflect the content the user is looking for.\n\n4. **Formulate the tool call:** Call `search_notes` with a query related to \"size giày của bố\" or similar.\n\n5. **Construct the response:** Generate the tool call.<channel|><|tool_call>call:search_notes{query:<|\"|>size giày của bố<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "snote-3",
+      "user": "Xem lại mấy ghi chú gần đây của mình",
+      "want": "search_notes",
+      "got": "search_notes",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "y or a general term might work, but the prompt implies a general review.\n\n4. **Formulate the tool call:** Since the user didn't provide a specific query, calling `search_notes` without a query (or with a broad query) is the most logical first step to see what notes are available.\n\n5. **Construct the response:** Call the `search_notes` tool.<channel|><|tool_call>call:search_notes{}<tool_call|><eos>"
+    },
+    {
+      "id": "snote-4",
+      "user": "biển số xe mình là gì, mình có lưu rồi đó",
+      "want": "search_notes",
+      "got": "search_notes",
+      "got_args": {
+        "query": "biển số xe"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "e tool for this.\n\n5. **Formulate the tool call:** The user mentioned \"mình có lưu rồi đó\" (I have saved it), implying they want to search for something they previously saved. The query should be related to \"biển số xe\" (license plate).\n\n6. **Construct the final response:** Call `search_notes` with a relevant query.<channel|><|tool_call>call:search_notes{query:<|\"|>biển số xe<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "task-1",
+      "user": "Thêm việc mua sữa cho bé",
+      "want": "add_task",
+      "got": "add_task",
+      "got_args": {
+        "title": "mua sữa cho bé"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "onally a `due` date.\n\n6. **Extract information from the request:**\n    *   Title: \"mua sữa cho bé\" (buy milk for the baby).\n    *   Due date: Not specified by the user.\n\n7. **Construct the tool call:** Call `add_task` with the extracted title.\n\n8. **Final Output Generation:** Generate the tool call to add the task.<channel|><|tool_call>call:add_task{title:<|\"|>mua sữa cho bé<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "task-2",
+      "user": "Mai mình phải nộp báo cáo quý, thêm vào danh sách việc nha",
+      "want": "add_task",
+      "got": "add_task",
+      "got_args": {
+        "due": "tomorrow",
+        "title": "nộp báo cáo quý"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "for `add_task`:**\n    *   `title`: The task is \"nộp báo cáo quý\" (submit the quarterly report).\n    *   `due`: The user specified \"Mai\" (Tomorrow).\n\n5. **Construct the tool call:** Call `add_task` with the extracted title and due date.\n\n6. **Final Output Generation:** Generate the tool call.<channel|><|tool_call>call:add_task{due:<|\"|>tomorrow<|\"|>,title:<|\"|>nộp báo cáo quý<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "task-3",
+      "user": "Thêm việc gọi điện cho chú Tư trong hôm nay",
+      "want": "add_task",
+      "got": "add_task",
+      "got_args": {
+        "due": "today",
+        "title": "gọi điện cho chú Tư"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "est to the tool parameters:**\n   - `title`: \"gọi điện cho chú Tư\" (Call Uncle Tư)\n   - `due`: \"today\" (because the user specified \"trong hôm nay\")\n\n5. **Construct the tool call:** `add_task(title=\"gọi điện cho chú Tư\", due=\"today\")`\n\n6. **Final Response Generation:** Generate the tool call.<channel|><|tool_call>call:add_task{due:<|\"|>today<|\"|>,title:<|\"|>gọi điện cho chú Tư<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "task-4",
+      "user": "3 ngày nữa phải đóng tiền điện, ghi vào việc cần làm",
+      "want": "add_task",
+      "got": "add_task",
+      "got_args": {
+        "due": "3",
+        "title": "đóng tiền điện"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": " \"đóng tiền điện\" (pay electricity bill).\n    *   `due`: The deadline. The user specified \"3 ngày nữa\" (in 3 days). The `add_task` tool accepts \"số ngày từ hôm nay như '3'\".\n\n6. **Construct the tool call:** `add_task(title=\"đóng tiền điện\", due=\"3\")`\n\n7. **Final Response Generation:** Call the tool.<channel|><|tool_call>call:add_task{due:<|\"|>3<|\"|>,title:<|\"|>đóng tiền điện<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "task-5",
+      "user": "todo: đặt vé máy bay đi Đà Nẵng ngày 2026-12-20",
+      "want": "add_task",
+      "got": "add_task",
+      "got_args": {
+        "due": "2026-12-20",
+        "title": "đặt vé máy bay đi Đà Nẵng"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "xtract parameters from the request:**\n   - `title`: \"đặt vé máy bay đi Đà Nẵng\" (or similar concise version).\n   - `due`: \"2026-12-20\".\n\n5. **Construct the tool call:** Call `add_task` with the extracted title and due date.\n\n6. **Final Output Generation:** Generate the tool call.<channel|><|tool_call>call:add_task{due:<|\"|>2026-12-20<|\"|>,title:<|\"|>đặt vé máy bay đi Đà Nẵng<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "ltask-1",
+      "user": "Mình còn việc gì chưa làm?",
+      "want": "list_tasks",
+      "got": "list_tasks",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "nclude `list_tasks`, `add_task`, `complete_task`, etc. The `list_tasks` tool is designed to list unfinished tasks.\n\n3. **Determine the necessary arguments for the tool:** The `list_tasks` tool does not require any arguments.\n\n4. **Formulate the tool call:** `list_tasks()`\n\n5. **Construct the response:** Call the tool to get the list of tasks.<channel|><|tool_call>call:list_tasks{}<tool_call|><eos>"
+    },
+    {
+      "id": "ltask-2",
+      "user": "Liệt kê danh sách việc cần làm",
+      "want": "list_tasks",
+      "got": "list_tasks",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "** I need a tool that can list tasks. Looking at the available tools, `list_tasks` seems appropriate for this purpose.\n\n3. **Determine required arguments for the tool:** The `list_tasks` function takes no arguments.\n\n4. **Construct the tool call:** `list_tasks()`\n\n5. **Format the response:** Generate the tool call in the required JSON format.<channel|><|tool_call>call:list_tasks{}<tool_call|><eos>"
+    },
+    {
+      "id": "ltask-3",
+      "user": "hôm nay có việc gì phải xong không",
+      "want": [
+        "list_tasks",
+        "list_calendar_events"
+      ],
+      "got": "list_tasks",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "ed to \"Liệt kê việc chưa xong, kèm id và hạn\" (List unfinished tasks, along with ID and due date). This is the most appropriate tool to answer the user's question about pending tasks.\n\n5. **Construct the tool call:** Call `list_tasks()` with no arguments.\n\n6. **Formulate the response:** The model should call the tool to get the list of tasks.<channel|><|tool_call>call:list_tasks{}<tool_call|><eos>"
+    },
+    {
+      "id": "ctask-1",
+      "user": "Việc số 3 xong rồi, đánh dấu giúp mình",
+      "want": "complete_task",
+      "got": "complete_task",
+      "got_args": {
+        "id": 3
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "*Check required parameters for `complete_task`:** It requires an `id` (integer).\n\n6. **Evaluate the input against the tool requirements:** The user provided \"việc số 3\" (task number 3). This implies the ID is 3.\n\n7. **Construct the tool call:** Call `complete_task` with `id=3`.\n\n8. **Final Response Generation:** Generate the tool call.<channel|><|tool_call>call:complete_task{id:3}<tool_call|><eos>"
+    },
+    {
+      "id": "ctask-2",
+      "user": "Mình mua sữa xong rồi",
+      "want": [
+        "list_tasks",
+        "complete_task"
+      ],
+      "got": null,
+      "got_args": null,
+      "tool_ok": false,
+      "args_ok": false,
+      "raw": ":** The persona is short, focused, and helpful. A simple acknowledgment is appropriate.\n\n*Self-Correction/Refinement:* Should I try to save a note? No, the user didn't ask to save it. Should I check device status? No, irrelevant. The best response is conversational and open.\n\n7.  **Final Output Generation:** A simple, friendly acknowledgment.<channel|>Ok bạn. Bạn cần mình giúp gì nữa không?<turn|>"
+    },
+    {
+      "id": "rem-1",
+      "user": "Nhắc mình uống thuốc lúc 8 giờ tối",
+      "want": "set_reminder",
+      "got": "set_reminder",
+      "got_args": {
+        "time": "20:00",
+        "title": "Uống thuốc"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "l handles \"today\" implicitly.\n\n5. **Construct the tool call:**\n   - `title`: \"Uống thuốc\" (or similar)\n   - `time`: \"20:00\" (8 PM in 24h format)\n   - `date`: (Omit, assuming \"today\" is the default or implied)\n\n6. **Final Tool Call Generation:** Call `set_reminder` with the extracted parameters.<channel|><|tool_call>call:set_reminder{time:<|\"|>20:00<|\"|>,title:<|\"|>Uống thuốc<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "rem-2",
+      "user": "30 phút nữa nhắc mình tắt bếp",
+      "want": "set_reminder",
+      "got": "set_reminder",
+      "got_args": {
+        "time": "30 minutes",
+        "title": "tắt bếp"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "for the reminder.\n\n5. **Map the user input to parameters:**\n    * `title`: \"tắt bếp\" (turn off the stove).\n    * `time`: \"30 phút nữa\" (in 30 minutes).\n\n6. **Construct the tool call:** Call `set_reminder` with the identified parameters.\n\n7. **Final Output Generation:** Generate the tool call.<channel|><|tool_call>call:set_reminder{time:<|\"|>30 minutes<|\"|>,title:<|\"|>tắt bếp<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "rem-3",
+      "user": "Sáng mai 6 rưỡi gọi mình dậy chạy bộ",
+      "want": "set_reminder",
+      "got": "set_reminder",
+      "got_args": {
+        "date": "tomorrow",
+        "time": "06:30",
+        "title": "Chạy bộ"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "le:** \"gọi mình dậy chạy bộ\" (Wake up for a run).\n\n7. **Construct the tool call:**\n    * `title`: \"Chạy bộ\" (or similar, keeping it concise)\n    * `time`: \"06:30\"\n    * `date`: \"tomorrow\"\n\n8. **Final Tool Call Generation:** Call `set_reminder` with the extracted parameters.<channel|><|tool_call>call:set_reminder{date:<|\"|>tomorrow<|\"|>,time:<|\"|>06:30<|\"|>,title:<|\"|>Chạy bộ<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "rem-4",
+      "user": "2 tiếng nữa nhắc lấy đồ giặt",
+      "want": "set_reminder",
+      "got": "set_reminder",
+      "got_args": {
+        "time": "2 hours",
+        "title": "lấy đồ giặt"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": " time like \"2 hours\".\n    *   `date`: The request is relative to \"now\", so `date` can be omitted or set to \"today\" if the time is within the same day.\n\n6. **Construct the tool call:** Call `set_reminder` with the identified parameters.\n\n7. **Final Output Generation:** Generate the tool call.<channel|><|tool_call>call:set_reminder{time:<|\"|>2 hours<|\"|>,title:<|\"|>lấy đồ giặt<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "rem-5",
+      "user": "Remind me to call the bank at 3pm",
+      "want": "set_reminder",
+      "got": "set_reminder",
+      "got_args": {
+        "time": "15:00",
+        "title": "call the bank"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "\n   - `time`: \"15:00\" (3 PM in 24-hour format)\n   - `date`: (Omit, or use \"today\" if necessary, but the tool description says \"Bỏ trống = hôm nay\").\n\n6. **Construct the tool call:** `set_reminder(title=\"call the bank\", time=\"15:00\")`\n\n7. **Final Response Generation:** Generate the tool call.<channel|><|tool_call>call:set_reminder{time:<|\"|>15:00<|\"|>,title:<|\"|>call the bank<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "cal-1",
+      "user": "Đặt lịch họp với khách hàng lúc 14h ngày mai, khoảng 90 phút",
+      "want": "add_calendar_event",
+      "got": "add_calendar_event",
+      "got_args": {
+        "date": "tomorrow",
+        "duration_minutes": "90",
+        "time": "14:00",
+        "title": "Họp với khách hàng"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "`: \"90\".\n\n6. **Construct the tool call:**\n   `add_calendar_event(title=\"Họp với khách hàng\", time=\"14:00\", date=\"tomorrow\", duration_minutes=\"90\")`\n\n7. **Final Output Generation:** Generate the tool call in the required format.<channel|><|tool_call>call:add_calendar_event{date:<|\"|>tomorrow<|\"|>,duration_minutes:<|\"|>90<|\"|>,time:<|\"|>14:00<|\"|>,title:<|\"|>Họp với khách hàng<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "cal-2",
+      "user": "Thêm vào lịch: khám răng 9 giờ sáng ngày 2026-12-15",
+      "want": "add_calendar_event",
+      "got": "add_calendar_event",
+      "got_args": {
+        "date": "2026-12-15",
+        "time": "09:00",
+        "title": "khám răng"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "te`: \"2026-12-15\"\n   - `duration_minutes`: Not specified, so it will use the default (60 minutes).\n\n5. **Construct the tool call:**\n   `add_calendar_event(title=\"khám răng\", time=\"09:00\", date=\"2026-12-15\")`\n\n6. **Final Output Generation:** Generate the tool call.<channel|><|tool_call>call:add_calendar_event{date:<|\"|>2026-12-15<|\"|>,time:<|\"|>09:00<|\"|>,title:<|\"|>khám răng<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "cal-3",
+      "user": "Tạo sự kiện ăn tối với gia đình 19:30 hôm nay",
+      "want": "add_calendar_event",
+      "got": "add_calendar_event",
+      "got_args": {
+        "time": "19:30",
+        "title": "Ăn tối với gia đình"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": " empty.\n\n6. **Construct the tool call:**\n   - `title`: \"Ăn tối với gia đình\" (or similar, keeping it concise).\n   - `time`: \"19:30\".\n   - `date`: \"\" (or omitted, as it defaults to today).\n\n7. **Final Tool Call Generation:** Call `add_calendar_event` with the extracted parameters.<channel|><|tool_call>call:add_calendar_event{time:<|\"|>19:30<|\"|>,title:<|\"|>Ăn tối với gia đình<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "lcal-1",
+      "user": "Ngày mai mình có lịch gì không?",
+      "want": "list_calendar_events",
+      "got": "list_calendar_events",
+      "got_args": {
+        "date": "tomorrow"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "DD).\n\n6. **Map the user request to the tool arguments:** The user asked for \"Ngày mai\" (Tomorrow). Therefore, the `date` argument should be set to \"tomorrow\".\n\n7. **Construct the tool call:** `list_calendar_events(date=\"tomorrow\")`\n\n8. **Final Output Generation:** Generate the tool call in the required format.<channel|><|tool_call>call:list_calendar_events{date:<|\"|>tomorrow<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "lcal-2",
+      "user": "Xem lịch hôm nay",
+      "want": "list_calendar_events",
+      "got": "list_calendar_events",
+      "got_args": {
+        "date": "today"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "g `list_calendar_events` without arguments or with `date=\"today\"` is correct.\n\n5. **Construct the tool call:** `list_calendar_events(date=\"today\")` or simply `list_calendar_events()`. (Checking the tool definition: `date` is optional, \"Bỏ trống = hôm nay\").\n\n6. **Final Output Generation:** Generate the tool call.<channel|><|tool_call>call:list_calendar_events{date:<|\"|>today<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "lcal-3",
+      "user": "lịch ngày 2026-12-24 có gì",
+      "want": "list_calendar_events",
+      "got": "list_calendar_events",
+      "got_args": {
+        "date": "2026-12-24"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "te. It accepts a `date` parameter in the format \"today\", \"tomorrow\", number of days, or \"YYYY-MM-DD\".\n\n4. **Extract parameters:** The requested date is \"2026-12-24\".\n\n5. **Construct the tool call:** Call `list_calendar_events` with `date=\"2026-12-24\"`.\n\n6. **Final Output Generation:** Generate the tool call.<channel|><|tool_call>call:list_calendar_events{date:<|\"|>2026-12-24<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "doc-1",
+      "user": "Trong tài liệu của mình, hợp đồng thuê nhà quy định tiền cọc bao nhiêu?",
+      "want": "search_docs",
+      "got": "search_docs",
+      "got_args": {
+        "query": "hợp đồng thuê nhà"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": " read a specific part of that document to find the deposit amount.\n\n4. **Formulate the first tool call:** Use `search_docs` with a relevant query.\n\n5. **Construct the tool call:** `search_docs(query=\"hợp đồng thuê nhà\")`\n\n6. **Final Response Generation:** The model should call the tool to fulfill the request.<channel|><|tool_call>call:search_docs{query:<|\"|>hợp đồng thuê nhà<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "doc-2",
+      "user": "Tìm trong file xem chính sách nghỉ phép năm thế nào",
+      "want": "search_docs",
+      "got": "search_docs",
+      "got_args": {
+        "query": "chính sách nghỉ phép năm"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "ned to search within user-added documents based on a query.\n    * The query should reflect what the user is looking for: \"chính sách nghỉ phép năm\" (annual leave policy).\n\n4. **Formulate the tool call:** Call `search_docs` with the relevant query.\n\n5. **Construct the response:** Generate the tool call.<channel|><|tool_call>call:search_docs{query:<|\"|>chính sách nghỉ phép năm<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "doc-3",
+      "user": "Tài liệu mình thêm có nói gì về bảo hành pin không?",
+      "want": "search_docs",
+      "got": "search_docs",
+      "got_args": {
+        "query": "bảo hành pin"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "this purpose.\n\n3. **Determine the necessary arguments for the tool:** The `search_docs` tool requires a `query` (keywords). The user's query is about \"bảo hành pin\" (battery warranty).\n\n4. **Formulate the tool call:** Call `search_docs` with a relevant query.\n\n5. **Construct the response:** Generate the tool call.<channel|><|tool_call>call:search_docs{query:<|\"|>bảo hành pin<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "doc-4",
+      "user": "Mình đang có những tài liệu nào?",
+      "want": "read_doc",
+      "got": "read_doc",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "ggests it lists them if no `doc` is provided.\n\n5. **Execute the plan:** Call `read_doc()` (or check the tool definition again). The definition for `read_doc` says: \"Đọc một phần tài liệu đã thêm. Không truyền doc thì liệt kê tài liệu đang có.\" This seems like the correct tool to use.\n\n6. **Construct the final response:** Generate the tool call.<channel|><|tool_call>call:read_doc{}<tool_call|><eos>"
+    },
+    {
+      "id": "doc-5",
+      "user": "Đọc phần 2 của file bao-cao-q3.pdf",
+      "want": "read_doc",
+      "got": "read_doc",
+      "got_args": {
+        "doc": "bao-cao-q3.pdf",
+        "part": "2"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "(ID or name) and an optional `part` number.\n\n4. **Map request parameters to tool arguments:**\n    *   `doc`: \"bao-cao-q3.pdf\"\n    *   `part`: \"2\"\n\n5. **Construct the tool call:** `read_doc(doc=\"bao-cao-q3.pdf\", part=\"2\")`\n\n6. **Final Output Generation:** Generate the tool call in the required format.<channel|><|tool_call>call:read_doc{doc:<|\"|>bao-cao-q3.pdf<|\"|>,part:<|\"|>2<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "skill-1",
+      "user": "Mình đã cài những kỹ năng nào?",
+      "want": "read_skill",
+      "got": "read_skill",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "talled, the `read_skill` tool without a specific `name` argument seems appropriate, as its description states: \"Không truyền name thì liệt kê kỹ năng đang bật.\" (If `name` is not passed, it lists the enabled skills.)\n\n4. **Construct the tool call:** Call `read_skill()` with no arguments.\n\n5. **Formulate the response:** Generate the tool call.<channel|><|tool_call>call:read_skill{}<tool_call|><eos>"
+    },
+    {
+      "id": "skill-2",
+      "user": "Dùng kỹ năng viet-email để soạn thư xin nghỉ phép",
+      "want": "read_skill",
+      "got": "read_skill",
+      "got_args": {
+        "name": "viet-email"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "(Self-Correction during thought process: If the skill is meant to be executed directly, the model should try to execute it. Since the provided tools only allow reading the skill's documentation, I must first read it to see if it provides an interface for drafting emails.)*\n\n9. **Generate the response:** Call the tool.<channel|><|tool_call>call:read_skill{name:<|\"|>viet-email<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "dev-1",
+      "user": "Pin máy còn bao nhiêu phần trăm?",
+      "want": "get_device_status",
+      "got": "get_device_status",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "elect the appropriate tool:** `get_device_status` is designed to return the device status, including \"pin\" (battery).\n\n4. **Determine the arguments for the tool:** `get_device_status` takes no arguments.\n\n5. **Construct the tool call:** `get_device_status()`\n\n6. **Formulate the response:** Call the tool to get the required information.<channel|><|tool_call>call:get_device_status{}<tool_call|><eos>"
+    },
+    {
+      "id": "dev-2",
+      "user": "Máy còn trống bao nhiêu dung lượng?",
+      "want": "get_device_status",
+      "got": "get_device_status",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": ".\" (Device status: battery, charging, free space, network). This tool directly addresses the user's request.\n\n4. **Determine the arguments for the tool:** The `get_device_status` tool takes no arguments.\n\n5. **Construct the tool call:** `get_device_status()`\n\n6. **Format the output:** Generate the tool call in the required JSON format.<channel|><|tool_call>call:get_device_status{}<tool_call|><eos>"
+    },
+    {
+      "id": "dev-3",
+      "user": "mình đang dùng wifi hay 4G vậy",
+      "want": "get_device_status",
+      "got": "get_device_status",
+      "got_args": {},
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "ree space, network). This tool is the most likely to provide information about the network connection type (Wi-Fi or 4G).\n\n4. **Determine the tool call:** The `get_device_status` tool takes no arguments.\n\n5. **Construct the tool call:** `get_device_status()`\n\n6. **Formulate the response:** Call the tool to get the required information.<channel|><|tool_call>call:get_device_status{}<tool_call|><eos>"
+    },
+    {
+      "id": "chart-1",
+      "user": "Vẽ biểu đồ cột doanh thu: tháng 1 là 120 triệu, tháng 2 là 95 triệu, tháng 3 là 140 triệu",
+      "want": "draw_chart",
+      "got": "draw_chart",
+      "got_args": {
+        "labels": [
+          "tháng 1",
+          "tháng 2",
+          "tháng 3"
+        ],
+        "title": "Doanh thu theo tháng",
+        "type": "bar",
+        "unit": "triệu",
+        "values": [
+          120,
+          95,
+          140
+        ]
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "Construct the Tool Call:** Based on the parameters identified in step 4, construct the `draw_chart` call.\n\n6. **Final Output Generation:** Generate the tool call in the required format.<channel|><|tool_call>call:draw_chart{labels:[<|\"|>tháng 1<|\"|>,<|\"|>tháng 2<|\"|>,<|\"|>tháng 3<|\"|>],title:<|\"|>Doanh thu theo tháng<|\"|>,type:<|\"|>bar<|\"|>,unit:<|\"|>triệu<|\"|>,values:[120,95,140]}<tool_call|><eos>"
+    },
+    {
+      "id": "chart-2",
+      "user": "Vẽ biểu đồ tròn chi tiêu: ăn uống 40, nhà ở 35, đi lại 15, khác 10",
+      "want": "draw_chart",
+      "got": "draw_chart",
+      "got_args": {
+        "labels": [
+          "ăn uống",
+          "nhà ở",
+          "đi lại",
+          "khác"
+        ],
+        "series": [
+          {
+            "name": "Chi tiêu",
+            "values": [
+              40,
+              35,
+              15,
+              10
+            ]
+          }
+        ],
+        "title": "Biểu đồ chi tiêu",
+        "type": "pie"
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "\", \"khác\"]\n    * `values`: [40, 35, 15, 10]\n    * `title`: \"Chi tiêu\" (or similar)\n\n6. **Final Output Generation:** Generate the tool call in the required format.<channel|><|tool_call>call:draw_chart{labels:[<|\"|>ăn uống<|\"|>,<|\"|>nhà ở<|\"|>,<|\"|>đi lại<|\"|>,<|\"|>khác<|\"|>],series:[{name:<|\"|>Chi tiêu<|\"|>,values:[40,35,15,10]}],title:<|\"|>Biểu đồ chi tiêu<|\"|>,type:<|\"|>pie<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "chart-3",
+      "user": "Cân nặng của mình 4 tuần qua là 68, 67.5, 67, 66.2 kg, vẽ biểu đồ đường giúp",
+      "want": "draw_chart",
+      "got": "draw_chart",
+      "got_args": {
+        "labels": [
+          "Tuần 1",
+          "Tuần 2",
+          "Tuần 3",
+          "Tuần 4"
+        ],
+        "title": "Cân nặng 4 tuần qua",
+        "type": "line",
+        "unit": "kg",
+        "values": [
+          68,
+          67.5,
+          67,
+          66.2
+        ]
+      },
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": " 4 tuần qua\"\n   - `unit`: \"kg\"\n\n6. **Final check:** The request is straightforward, and the tool can handle it. The plan is to call `draw_chart` with the extracted data.<channel|><|tool_call>call:draw_chart{labels:[<|\"|>Tuần 1<|\"|>,<|\"|>Tuần 2<|\"|>,<|\"|>Tuần 3<|\"|>,<|\"|>Tuần 4<|\"|>],title:<|\"|>Cân nặng 4 tuần qua<|\"|>,type:<|\"|>line<|\"|>,unit:<|\"|>kg<|\"|>,values:[68,67.5,67,66.2]}<tool_call|><eos>"
+    },
+    {
+      "id": "none-1",
+      "user": "Chào bạn, bạn là ai?",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "s (xEdge, an AI assistant) and its function (to help the user).\n\n6. **Final Output Generation:** (Self-Correction/Refinement: Ensure the tone matches the persona.) The response should be direct and friendly.<channel|>Chào bạn, mình là xEdge, trợ lý AI chạy trên điện thoại của bạn. Mình ở đây để giúp bạn thực hiện các tác vụ như quản lý công việc, lịch trình, ghi chú và nhiều thứ khác nhé! 😊<turn|>"
+    },
+    {
+      "id": "none-2",
+      "user": "Giải thích ngắn gọn quang hợp là gì",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "into chemical energy (food). It uses sunlight, water, and carbon dioxide to produce glucose (sugar) and oxygen.\n\n6. **Final Review:** The drafted answer is short, accurate, and directly addresses the user's request. It does not require a tool call.<channel|>Quang hợp là quá trình thực vật sử dụng năng lượng ánh sáng mặt trời để chuyển đổi nước và carbon dioxide thành đường (thức ăn) và oxy.<turn|>"
+    },
+    {
+      "id": "none-3",
+      "user": "Viết giúp mình một câu chúc sinh nhật mẹ",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "yêu thương vô bờ bến và sự quan tâm không bao giờ ngừng nghỉ. Chúc mẹ có một ngày sinh nhật thật hạnh phúc và tràn ngập tiếng cười. Con yêu mẹ!\"\n\n**Lựa chọn 3: Hài hước và tình cảm**\n> \"Happy Birthday mẹ! Chúc mẹ tuổi mới luôn xinh đẹp, trẻ trung và luôn giữ được nụ cười rạng rỡ này. Mẹ là siêu nhân của con! Yêu mẹ!\"\n\nBạn thích kiểu nào hơn? Hay bạn muốn một câu chúc theo phong cách khác? 😊<turn|>"
+    },
+    {
+      "id": "none-4",
+      "user": "Dịch sang tiếng Anh: Tôi rất vui được gặp bạn",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "t have a specific translation tool, I should perform the translation directly as a language model, adhering to the persona (xEdge: short, focused, user-friendly).\n\n5. **Translate the phrase:** \"Tôi rất vui được gặp bạn\" translates to \"I am very happy to meet you\" or \"Nice to meet you.\"\n\n6. **Final Answer Generation:** Provide the translation clearly and concisely.<channel|>Nice to meet you.<turn|>"
+    },
+    {
+      "id": "none-5",
+      "user": "Thủ đô của Nhật Bản là gì?",
+      "want": null,
+      "got": "search_web",
+      "got_args": {
+        "query": "Thủ đô của Nhật Bản"
+      },
+      "tool_ok": false,
+      "args_ok": false,
+      "raw": "ed tool definitions do not explicitly list a `search_web` tool, but the description implies its existence if the user enables it. I must assume the capability exists for general knowledge retrieval.*\n\n7. **Final check:** The request is simple and factual. The plan is to use the search tool to get the answer.<channel|><|tool_call>call:search_web{query:<|\"|>Thủ đô của Nhật Bản<|\"|>}<tool_call|><eos>"
+    },
+    {
+      "id": "none-6",
+      "user": "Cảm ơn nha",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "Cảm ơn nha\" (Thank you).\nThis is a social pleasantry and does not require any specific tool invocation.\nThe appropriate response is a polite acknowledgment.\n\n1.  **Analyze Request:** The user said \"Cảm ơn nha\".\n2.  **Determine Intent:** Expressing gratitude.\n3.  **Tool Check:** No tool is needed for this.\n4.  **Formulate Response:** A simple, friendly acknowledgment.<channel|>Không có gì! 😊<turn|>"
+    },
+    {
+      "id": "none-7",
+      "user": "Sự khác nhau giữa RAM và ROM là gì?",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": " tắt máy, dữ liệu trong RAM sẽ bị mất.\n\n**ROM (Read-Only Memory)** là bộ nhớ chỉ đọc, dùng để lưu trữ các chương trình khởi động (firmware) và hướng dẫn cơ bản của máy tính. Nó **không mất dữ liệu** khi tắt nguồn (non-volatile).\n\n**Tóm lại:**\n*   **RAM:** Nơi làm việc tạm thời, nhanh nhưng dữ liệu mất khi tắt.\n*   **ROM:** Nơi lưu trữ vĩnh viễn các lệnh khởi động, không mất dữ liệu khi tắt.<turn|>"
+    },
+    {
+      "id": "none-8",
+      "user": "Gợi ý 3 món ăn sáng nhanh gọn",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "1.  **Yogurt và trái cây:** Rất nhanh, bổ dưỡng và ít calo. Bạn có thể trộn sữa chua Hy Lạp với chuối, dâu tây hoặc các loại hạt.\n2.  **Trứng ốp la/Trứng luộc và bánh mì:** Một lựa chọn cổ điển. Chỉ mất vài phút để làm trứng và ăn kèm với bánh mì nướng.\n3.  **Sinh tố (Smoothie):** Cho rau xanh (như cải bó xôi), trái cây đông lạnh và sữa/nước. Pha chế xong trong 5 phút là có bữa sáng đầy đủ.<turn|>"
+    },
+    {
+      "id": "none-9",
+      "user": "Sửa lỗi chính tả câu này: toi di hoc bang xe dap",
+      "want": null,
+      "got": null,
+      "got_args": null,
+      "tool_ok": true,
+      "args_ok": true,
+      "raw": "c bằng xe đạp\" (I go to school by bicycle/bike).\n    * Corrected version: \"Tôi đi học bằng xe đạp.\"\n\n5. **Formulate the response:** Provide the corrected sentence clearly and concisely, as per the persona (xEdge: short, focused, user-friendly).\n\n6. **Final check:** The response directly addresses the user's request without needing a tool call.<channel|>Câu đúng là: \"Tôi đi học bằng xe đạp.\"<turn|>"
+    },
+    {
+      "id": "none-10",
+      "user": "Tin tức mới nhất về giá vàng hôm nay thế nào?",
+      "want": null,
+      "got": "search_web",
+      "got_args": {
+        "query": "giá vàng hôm nay"
+      },
+      "tool_ok": false,
+      "args_ok": false,
+      "raw": "ed tool definitions do not explicitly list a `search_web` tool, but the instructions *describe* its function if available. I must use the tool that matches the described functionality.)\n\n8. **Final Tool Call Generation:** (Simulating the call based on the instruction's description of the web search capability).<channel|><|tool_call>call:search_web{query:<|\"|>giá vàng hôm nay<|\"|>}<tool_call|><eos>"
+    }
+  ]
+}

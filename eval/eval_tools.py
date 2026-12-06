@@ -137,6 +137,8 @@ def main() -> None:
     parser.add_argument("--cases", default=str(HERE / "eval_vi.jsonl"))
     parser.add_argument("--out", default="")
     parser.add_argument("--limit", type=int, default=0, help="Run only the first N cases (quick check)")
+    parser.add_argument("--thinking", action="store_true", help="Let the model reason before it answers")
+    parser.add_argument("--system-append", default="", help="File with extra text to add to the end of the system prompt")
     args = parser.parse_args()
 
     import torch
@@ -151,24 +153,25 @@ def main() -> None:
     if args.limit:
         cases = cases[: args.limit]
 
+    system = SYSTEM_PROMPT + (" " + Path(args.system_append).read_text().strip() if args.system_append else "")
     rows = []
     started = time.time()
     for case in cases:
-        messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": case["user"]}]
-        inputs = tokenizer.apply_chat_template(messages, tools=tools, add_generation_prompt=True, return_dict=True, return_tensors="pt").to(device)
+        messages = [{"role": "system", "content": system}, {"role": "user", "content": case["user"]}]
+        inputs = tokenizer.apply_chat_template(messages, tools=tools, add_generation_prompt=True, enable_thinking=args.thinking, return_dict=True, return_tensors="pt").to(device)
         with torch.no_grad():
-            output = model.generate(**inputs, max_new_tokens=160, do_sample=False)
+            output = model.generate(**inputs, max_new_tokens=768 if args.thinking else 160, do_sample=False)
         text = tokenizer.decode(output[0][inputs["input_ids"].shape[1] :], skip_special_tokens=False)
         call = first_call(text)
         result = score(case, call)
-        rows.append({"id": case["id"], "user": case["user"], "want": case["tool"], "got": call[0] if call else None, "got_args": call[1] if call else None, **result, "raw": text[:400]})
+        rows.append({"id": case["id"], "user": case["user"], "want": case["tool"], "got": call[0] if call else None, "got_args": call[1] if call else None, **result, "raw": text[-400:] if args.thinking else text[:400]})
         mark = "ok " if result["args_ok"] else "ARG" if result["tool_ok"] else "BAD"
         print(f"{mark} {case['id']:<9} want={case['tool']} got={call}", flush=True)
 
     total = len(rows)
     tool_ok = sum(r["tool_ok"] for r in rows)
     args_ok = sum(r["args_ok"] for r in rows)
-    summary = {"model": args.model, "cases": total, "tool_ok": tool_ok, "args_ok": args_ok, "seconds": round(time.time() - started)}
+    summary = {"model": args.model, "thinking": args.thinking, "system_append": bool(args.system_append), "cases": total, "tool_ok": tool_ok, "args_ok": args_ok, "seconds": round(time.time() - started)}
     print(json.dumps(summary, ensure_ascii=False))
     if args.out:
         Path(args.out).write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2))

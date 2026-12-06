@@ -9,6 +9,7 @@ Status: experimental. No fine-tuned model has been released yet.
 | Path | What it holds |
 |---|---|
 | `eval/` | Tool-calling benchmark: xEdge's 15 tools (`tools.json`), 61 test prompts (`eval_vi.jsonl`), the scorer (`eval_tools.py`) and results (`results/`) |
+| `prompts/` | Extra system-prompt text tried in the evaluation |
 | `data/gen_train.py` | Generates synthetic tool-calling training conversations (`data/train.jsonl`, not committed; regenerate it) |
 | `scripts/convert.sh` | Converts a Hugging Face model to `.litertlm` with 4-bit weights |
 
@@ -43,18 +44,19 @@ Convert to `.litertlm`:
 PATH=.venv/bin:$PATH scripts/convert.sh google/gemma-4-E2B-it out/gemma-4-e2b
 ```
 
-## Baseline: stock Gemma 4 E2B
+## Results: stock Gemma 4 E2B
 
-Unquantized weights, thinking off, greedy decoding, one run (2026-12-06). A case passes when the first tool call names the right tool with the right arguments, or when no tool is called for a prompt that needs none.
+Unquantized weights, greedy decoding, one run each (2026-12-06). A case passes when the first tool call names the right tool with the right arguments, or when no tool is called for a prompt that needs none.
 
-| Score | Result |
-|---|---|
-| Right tool | 42 / 61 (69%) |
-| Right tool and arguments | 41 / 61 (67%) |
+| Setup | Right tool | Right tool and arguments | Time for 61 cases |
+|---|---|---|---|
+| Stock model, app system prompt | 42 / 61 (69%) | 41 / 61 (67%) | 71 s |
+| + tool rules appended to the system prompt (`prompts/tool_rules_vi.txt`) | 51 / 61 (84%) | 49 / 61 (80%) | 69 s |
+| Stock model, thinking on | 58 / 61 (95%) | 57 / 61 (93%) | 509 s |
 
-Weakest tools: `save_note` 0/4, `set_reminder` 1/5, `search_docs` 1/3. The common failures are claiming an action was done without calling the tool, asking for details the user already gave, and calling a tool that does not exist.
+Without thinking, the common failures are claiming an action was done without calling the tool, asking for details the user already gave, and calling a tool that does not exist. Weakest tools at baseline: `save_note` 0/4, `set_reminder` 1/5, `search_docs` 1/3.
 
-With 61 cases and a single run, differences of a few points are noise.
+Caveats: with 61 cases and a single run, differences of a few points are noise. The tool rules were written after reading the baseline failures on this same set, so their gain is optimistic until checked on fresh prompts.
 
 ## Conversion measurements
 
