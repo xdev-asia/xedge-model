@@ -8,3 +8,4 @@ __pycache__/
 *.safetensors
 *.log
 .DS_Store
+data/train.jsonl

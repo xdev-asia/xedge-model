@@ -9,6 +9,7 @@ Status: experimental. No fine-tuned model has been released yet.
 | Path | What it holds |
 |---|---|
 | `eval/` | Tool-calling benchmark: xEdge's 15 tools (`tools.json`), 61 test prompts (`eval_vi.jsonl`), the scorer (`eval_tools.py`) and results (`results/`) |
+| `data/gen_train.py` | Generates synthetic tool-calling training conversations (`data/train.jsonl`, not committed; regenerate it) |
 | `scripts/convert.sh` | Converts a Hugging Face model to `.litertlm` with 4-bit weights |
 
 The test prompts, the system prompt and the tool descriptions are in Vietnamese on purpose: they are what the app sends to the model.
@@ -28,6 +29,12 @@ Score the stock model, then the fine-tuned one, and compare:
 
 ```
 .venv/bin/python eval/eval_tools.py --model google/gemma-4-E2B-it --out eval/results/baseline-gemma-4-e2b.json
+```
+
+Generate the training set (3,000 conversations, deterministic for a given seed):
+
+```
+.venv/bin/python data/gen_train.py --count 3000 --out data/train.jsonl
 ```
 
 Convert to `.litertlm`:
