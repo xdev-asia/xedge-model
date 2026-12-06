@@ -42,3 +42,7 @@ Model gốc, chưa fine-tune, trên MacBook M3 Max 36 GB (2026-12-06):
 |---|---|---|---|
 | Qwen3-0.6B | 344 MB | 4 phút | 26 GB |
 | Gemma 4 E2B | 3,12 GB | 20 phút | 49 GB (có dùng swap) |
+
+## Giấy phép
+
+Apache-2.0, xem file `LICENSE`.
